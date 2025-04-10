@@ -100,6 +100,9 @@ public:
         AUTOROTATE =   26,  // Autonomous autorotation
         AUTO_RTL =     27,  // Auto RTL, this is not a true mode, AUTO will report as this mode if entered to perform a DO_LAND_START Landing sequence
         TURTLE =       28,  // Flip over after crash
+        //GUIDED_LOITER = 29,
+        LOITER_SLOW = 29,
+        SHUTDOWN_MODE = 31,
 
         // Mode number 30 reserved for "offboard" for external/lua control.
 
@@ -1049,6 +1052,11 @@ private:
 };
 #endif // MODE_FLOWHOLD_ENABLED
 
+////////////////////////////////////////////////////////////////////////////////dddddddddddddddddddzedzedzed//////////////////////////////////////////////////////////////////////////////////////////
+//my new guidedloiter mode
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 
 class ModeGuided : public Mode {
 
@@ -1348,6 +1356,59 @@ private:
 #endif
 
 };
+
+
+////////////////////////////////////////////start//////////////S/SSSSSSSSSSSS/AZDAZDfzef//////////
+
+class ModeLoiterSlow : public Mode {
+
+public:
+    // inherit constructor
+    using Mode::Mode;
+    Number mode_number() const override { return Number::LOITER_SLOW; }
+
+    bool init(bool ignore_checks) override;
+    void run() override;
+
+    bool requires_GPS() const override { return true; }
+    bool has_manual_throttle() const override { return false; }
+    bool allows_arming(AP_Arming::Method method) const override { return true; };
+    bool is_autopilot() const override { return false; }
+    bool has_user_takeoff(bool must_navigate) const override { return true; }
+    bool allows_autotune() const override { return true; }
+    bool allows_auto_trim() const override { return true; }
+
+#if FRAME_CONFIG == HELI_FRAME
+    bool allows_inverted() const override { return true; };
+#endif
+
+#if AC_PRECLAND_ENABLED
+    void set_precision_loiter_enabled(bool value) { _precision_loiter_enabled = value; }
+#endif
+
+protected:
+
+    const char *name() const override { return "LOITER_SLOW"; }
+    const char *name4() const override { return "LOITS"; }
+
+    uint32_t wp_distance() const override;
+    int32_t wp_bearing() const override;
+    float crosstrack_error() const override { return pos_control->crosstrack_error();}
+
+#if AC_PRECLAND_ENABLED
+    bool do_precision_loiter();
+    void precision_loiter_xy();
+#endif
+
+private:
+
+#if AC_PRECLAND_ENABLED
+    bool _precision_loiter_enabled;
+    bool _precision_loiter_active; // true if user has switched on prec loiter
+#endif
+
+};
+////////////////////////////////////////////////////////////////////end//////////////////////////////////////
 
 
 class ModePosHold : public Mode {
@@ -2057,3 +2118,26 @@ private:
 
 };
 #endif
+
+
+class ModeShutdown : public Mode {
+
+public:
+    // inherit constructor
+    using Mode::Mode;
+    Number mode_number() const override { return Number::SHUTDOWN_MODE; }
+    bool init(bool ignore_checks) override; // will be called when the vehicle first swithes into this new mode so it should implement any required initialisation
+    void run() override; // will be called at 400 Hz and should implement any pilot input decoding and then set potision and attitude targets
+    
+    bool requires_GPS() const override { return false; }
+    bool has_manual_throttle() const override { return true; }
+    //bool allows_arming(bool from_gcs) const override { return true; };
+    bool is_autopilot() const override { return false; }
+    bool allows_arming(AP_Arming::Method method) const override { return false; };
+
+protected:
+
+    const char *name() const override { return "SHUTDOWN_MODE"; } // method for logging and display purposes
+    const char *name4() const override { return "SHUTDOWN_M"; } // method for logging and display purposes
+
+};

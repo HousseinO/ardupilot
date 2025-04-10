@@ -190,6 +190,16 @@
 # define MODE_LOITER_ENABLED 1
 #endif
 
+#ifndef MODE_LOITERSLOW_ENABLED
+# define MODE_LOITERSLOW_ENABLED 1
+#endif
+
+#ifndef MODE_SHUTDOWN_ENABLED
+# define MODE_SHUTDOWN_ENABLED 1
+#endif
+//#define MODE_LOITERSLOW_ENABLED 1
+
+
 //////////////////////////////////////////////////////////////////////////////
 // Position Hold - enable holding of global position
 #ifndef MODE_POSHOLD_ENABLED

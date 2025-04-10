@@ -25,6 +25,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 
+
 #include <AP_HAL/AP_HAL.h>
 
 // Common dependencies
@@ -227,6 +228,8 @@ public:
     friend class ModeZigZag;
     friend class ModeAutorotate;
     friend class ModeTurtle;
+    friend class ModeLoiterSlow;
+    friend class ModeShutdown; 
 
     friend class _AutoTakeoff;
 
@@ -1104,6 +1107,13 @@ private:
 #endif
 #if MODE_TURTLE_ENABLED
     ModeTurtle mode_turtle;
+#endif
+#if MODE_LOITERSLOW_ENABLED
+    ModeLoiterSlow mode_loiter_slow;
+#endif
+// lines of code added by Luis Orozco on 2/7/20
+#if MODE_SHUTDOWN_ENABLED
+    ModeShutdown mode_shutdown;
 #endif
 
     // mode.cpp

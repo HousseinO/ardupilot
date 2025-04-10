@@ -152,6 +152,15 @@ Mode *Copter::mode_from_mode_num(const Mode::Number mode)
         case Mode::Number::TURTLE:
             return &mode_turtle;
 #endif
+#if MODE_LOITERSLOW_ENABLED
+        case Mode::Number::LOITER_SLOW:
+            return &mode_loiter_slow;
+#endif
+// lines of code added by Luis Orozco on 2/7/20
+#if MODE_SHUTDOWN_ENABLED
+        case Mode::Number::SHUTDOWN_MODE:
+            return &mode_shutdown;
+#endif
 
         default:
             break;
