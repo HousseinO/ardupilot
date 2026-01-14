@@ -1232,6 +1232,26 @@ const AP_Param::GroupInfo ParametersG2::var_info2[] = {
     // @User: Advanced
     AP_GROUPINFO("FS_EKF_FILT", 8, ParametersG2, fs_ekf_filt_hz, FS_EKF_FILT_DEFAULT),
 
+#if MODE_LOITERSLOW_ENABLED
+    // @Param: SPD_PILGRIM
+    // @DisplayName: LoiterSlow max speed
+    // @Description: Maximum horizontal speed (in m/s) for LoiterSlow mode
+    // @Units: m/s
+    // @Range: 0.1 5
+    // @Increment: 0.1
+    // @User: Standard
+    AP_GROUPINFO("SPD_PILGRIM", 9, ParametersG2, spd_pilgrim, 1.0),
+
+    // @Param: ACC_PILGRIM
+    // @DisplayName: LoiterSlow max acceleration
+    // @Description: Maximum horizontal acceleration (in m/s/s) for LoiterSlow mode
+    // @Units: m/s/s
+    // @Range: 0.1 10
+    // @Increment: 0.1
+    // @User: Standard
+    AP_GROUPINFO("ACC_PILGRIM", 12, ParametersG2, acc_pilgrim, 2.0),
+#endif
+
     // ID 62 is reserved for the AP_SUBGROUPEXTENSION
 
     AP_GROUPEND

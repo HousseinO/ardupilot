@@ -685,6 +685,12 @@ public:
     AP_Float pldp_range_finder_maximum_m;
     AP_Float pldp_delay_s;
     AP_Float pldp_descent_speed_ms;
+
+#if MODE_LOITERSLOW_ENABLED
+    // Loiter Slow mode parameters
+    AP_Float spd_pilgrim;
+    AP_Float acc_pilgrim;
+#endif
 };
 
 extern const AP_Param::Info        var_info[];

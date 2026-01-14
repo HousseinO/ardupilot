@@ -67,6 +67,12 @@ Mode *Copter::mode_from_mode_num(const Mode::Number mode)
             break;
 #endif
 
+#if MODE_LOITERSLOW_ENABLED
+        case Mode::Number::LOITERSLOW:
+            ret = &mode_loiterslow;
+            break;
+#endif
+
 #if MODE_GUIDED_ENABLED
         case Mode::Number::GUIDED:
             ret = &mode_guided;
@@ -226,7 +232,8 @@ bool Copter::gcs_mode_enabled(const Mode::Number mode_num)
         (uint8_t)Mode::Number::SYSTEMID,
         (uint8_t)Mode::Number::AUTOROTATE,
         (uint8_t)Mode::Number::AUTO_RTL,
-        (uint8_t)Mode::Number::TURTLE
+        (uint8_t)Mode::Number::TURTLE,
+        (uint8_t)Mode::Number::LOITERSLOW
     };
 
     if (!block_GCS_mode_change((uint8_t)mode_num, mode_list, ARRAY_SIZE(mode_list))) {

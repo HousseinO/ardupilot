@@ -191,6 +191,12 @@
 #endif
 
 //////////////////////////////////////////////////////////////////////////////
+// Loiter Slow mode - loiter mode with reduced speed
+#ifndef MODE_LOITERSLOW_ENABLED
+# define MODE_LOITERSLOW_ENABLED 1
+#endif
+
+//////////////////////////////////////////////////////////////////////////////
 // Position Hold - enable holding of global position
 #ifndef MODE_POSHOLD_ENABLED
 # define MODE_POSHOLD_ENABLED 1
